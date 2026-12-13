@@ -323,3 +323,136 @@
     margin-top: 22px;
   }
 }
+
+.site-nav,
+.product-card__actions,
+.home-page__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.site-nav {
+  margin-top: 16px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid #eddfca;
+}
+
+.site-nav a,
+.button-link,
+.product-card__link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 8px 18px;
+  border-radius: 10px;
+  font-weight: 700;
+  text-decoration: none;
+  color: #6433b7;
+}
+
+.site-nav a:hover,
+.button-link--secondary,
+.product-card__link {
+  background: #f3edff;
+}
+
+.button-link:not(.button-link--secondary),
+.site-nav a.active {
+  background: #6433b7;
+  color: white;
+}
+
+.button-link:not(.button-link--secondary):hover {
+  background: #502398;
+}
+
+.product-card__actions > * {
+  flex: 1;
+  padding-inline: 5px;
+  font-size: 15px;
+}
+
+.product-card__heading a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.product-card__heading a:hover,
+.back-link {
+  color: #6433b7;
+  text-decoration: underline;
+}
+
+.page-panel {
+  background: white;
+  padding: clamp(20px, 4vw, 44px);
+  border: 1px solid #eddfca;
+  border-radius: 18px;
+}
+
+.page-panel h2 {
+  font-size: clamp(26px, 3vw, 36px);
+  line-height: 1.2;
+}
+
+.page-panel p {
+  margin-block: 16px;
+  max-width: 56ch;
+}
+
+.home-page,
+.product-details {
+  display: grid;
+  align-items: center;
+  gap: 28px;
+}
+
+.home-page img,
+.product-details img {
+  width: 100%;
+  height: auto;
+  border-radius: 16px;
+}
+
+.home-page__actions {
+  margin-top: 24px;
+}
+
+.product-details {
+  margin-top: 18px;
+}
+
+.product-details dl {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 8px 18px;
+}
+
+.product-details dt {
+  color: #62574f;
+}
+
+.product-details dd {
+  margin: 0;
+  font-weight: 600;
+}
+
+@media (min-width: 720px) {
+  .home-page {
+    grid-template-columns: 2fr 1fr;
+  }
+
+  .product-details {
+    grid-template-columns: minmax(0, 2fr) 3fr;
+  }
+}
+
+@media (max-width: 520px) {
+  .site-nav {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4px;
+  }
+}
