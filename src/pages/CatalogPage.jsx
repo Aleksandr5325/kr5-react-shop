@@ -1,13 +1,20 @@
 import { useState } from 'react'
 import CatalogControls from '../components/CatalogControls'
 import ProductList from '../components/ProductList'
-import { products } from '../data/products'
+import LoadingState from '../components/LoadingState'
+import { useProducts } from './useProducts'
 import { getPreparedProducts } from '../utils/productUtils'
 
 function CatalogPage({ addedCount, onAddToCart }) {
   const [searchQuery, setSearchQuery] = useState('')
   const [selectedCategory, setSelectedCategory] = useState('all')
   const [sortType, setSortType] = useState('default')
+  const { data: products, isLoading, error, reload } = useProducts()
+
+  if (isLoading || error) {
+    return <LoadingState isLoading={isLoading} error={error} reload={reload} />
+  }
+
   const visibleProducts = getPreparedProducts(
     products,
     searchQuery,
