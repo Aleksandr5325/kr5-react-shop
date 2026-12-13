@@ -1,12 +1,13 @@
+import { Button, Paper, Typography } from '@mui/material'
 import { Link } from 'react-router-dom'
 
 function NotFoundPage() {
   return (
-    <section className="page-panel">
-      <h2>404 — Страница не найдена</h2>
+    <Paper component="section" variant="outlined" className="page-panel">
+      <Typography component="h2" fontWeight={700}>404 — Страница не найдена</Typography>
       <p>Проверь адрес или выбери раздел в меню.</p>
-      <Link className="button-link" to="/">Вернуться на главную</Link>
-    </section>
+      <Button component={Link} variant="contained" to="/">Вернуться на главную</Button>
+    </Paper>
   )
 }
 

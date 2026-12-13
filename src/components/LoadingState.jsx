@@ -1,15 +1,19 @@
+import { Alert, Button, CircularProgress, Stack } from '@mui/material'
+
 function LoadingState({ isLoading, error, reload }) {
   if (isLoading) {
-    return <p className="page-panel" role="status">Загрузка данных…</p>
+    return (
+      <Stack direction="row" spacing={2} sx={{ alignItems: 'center' }} role="status">
+        <CircularProgress size={24} aria-label="Загрузка данных" />
+        <span>Загрузка данных…</span>
+      </Stack>
+    )
   }
 
   return (
-    <div className="page-panel" role="alert">
-      <p>{error}</p>
-      <button type="button" className="button-link" onClick={reload}>
-        Повторить загрузку
-      </button>
-    </div>
+    <Alert severity="error" action={<Button color="inherit" onClick={reload}>Повторить загрузку</Button>}>
+      {error}
+    </Alert>
   )
 }
 

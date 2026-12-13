@@ -1,3 +1,4 @@
+import { Button, Paper, Typography } from '@mui/material'
 import { Link, useParams } from 'react-router-dom'
 import { categoryNames } from '../data/categories'
 import LoadingState from '../components/LoadingState'
@@ -13,23 +14,23 @@ function ProductPage() {
 
   if (!product) {
     return (
-      <section className="page-panel">
-        <h2>Товар не найден</h2>
+      <Paper component="section" variant="outlined" className="page-panel">
+        <Typography component="h2" fontWeight={700}>Товар не найден</Typography>
         <p>Проверь адрес или выбери другую игрушку.</p>
-        <Link className="button-link" to="/catalog">Вернуться в каталог</Link>
-      </section>
+        <Button component={Link} variant="contained" to="/catalog">Вернуться в каталог</Button>
+      </Paper>
     )
   }
 
   return (
     <section>
       <Link className="back-link" to="/catalog">← Назад в каталог</Link>
-      <article className="page-panel product-details">
+      <Paper component="article" variant="outlined" className="page-panel product-details">
         {product.image && (
           <img src={product.image} alt={product.alt} width="480" height="480" />
         )}
         <div>
-          <h2>{product.title}</h2>
+          <Typography component="h2" fontWeight={700}>{product.title}</Typography>
           <p>{product.description}</p>
           <dl>
             <dt>Категория</dt>
@@ -43,9 +44,9 @@ function ProductPage() {
             {product.price.toLocaleString('ru-RU')} ₽
             {product.oldPrice && <s>{product.oldPrice.toLocaleString('ru-RU')} ₽</s>}
           </p>
-          <Link className="button-link" to="/order">Оставить заявку</Link>
+          <Button component={Link} variant="contained" to="/order">Оставить заявку</Button>
         </div>
-      </article>
+      </Paper>
     </section>
   )
 }

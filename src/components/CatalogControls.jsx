@@ -1,3 +1,4 @@
+import { FormControl, InputLabel, MenuItem, Select, TextField } from '@mui/material'
 import { categoryNames } from '../data/categories'
 
 function CatalogControls({
@@ -10,42 +11,35 @@ function CatalogControls({
 }) {
   return (
     <section className="catalog-controls" aria-label="Управление каталогом">
-      <div className="catalog-controls__group">
-        <label htmlFor="catalog-search">Поиск по названию</label>
-        <input
-          id="catalog-search"
-          type="search"
-          placeholder="Например, Шелли"
-          value={searchQuery}
-          onChange={(event) => onSearchChange(event.target.value)}
-        />
-      </div>
-      <div className="catalog-controls__group">
-        <label htmlFor="category-filter">Категория</label>
-        <select
-          id="category-filter"
-          value={selectedCategory}
-          onChange={(event) => onCategoryChange(event.target.value)}
-        >
-          <option value="all">Все категории</option>
+      <TextField
+        id="catalog-search"
+        label="Поиск по названию"
+        type="search"
+        placeholder="Например, Шелли"
+        value={searchQuery}
+        onChange={(event) => onSearchChange(event.target.value)}
+        className="catalog-controls__search"
+      />
+      <FormControl>
+        <InputLabel id="category-label">Категория</InputLabel>
+        <Select id="category-filter" labelId="category-label" label="Категория"
+          value={selectedCategory} onChange={(event) => onCategoryChange(event.target.value)}>
+          <MenuItem value="all">Все категории</MenuItem>
           {Object.entries(categoryNames).map(([value, name]) => (
-            <option key={value} value={value}>{name}</option>
+            <MenuItem key={value} value={value}>{name}</MenuItem>
           ))}
-        </select>
-      </div>
-      <div className="catalog-controls__group">
-        <label htmlFor="sort-select">Сортировка</label>
-        <select
-          id="sort-select"
-          value={sortType}
-          onChange={(event) => onSortChange(event.target.value)}
-        >
-          <option value="default">По умолчанию</option>
-          <option value="price-asc">Сначала дешевле</option>
-          <option value="price-desc">Сначала дороже</option>
-          <option value="title-asc">По названию А–Я</option>
-        </select>
-      </div>
+        </Select>
+      </FormControl>
+      <FormControl>
+        <InputLabel id="sort-label">Сортировка</InputLabel>
+        <Select id="sort-select" labelId="sort-label" label="Сортировка"
+          value={sortType} onChange={(event) => onSortChange(event.target.value)}>
+          <MenuItem value="default">По умолчанию</MenuItem>
+          <MenuItem value="price-asc">Сначала дешевле</MenuItem>
+          <MenuItem value="price-desc">Сначала дороже</MenuItem>
+          <MenuItem value="title-asc">По названию А–Я</MenuItem>
+        </Select>
+      </FormControl>
     </section>
   )
 }
