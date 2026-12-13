@@ -11,8 +11,12 @@ export function createShopTheme(mode) {
       text: { primary: dark ? '#fbf2ff' : '#30251f', secondary: dark ? '#d5cadb' : '#62574f' },
     },
     shape: { borderRadius: 12 },
+    storefront: {
+      header: dark ? '#242031' : '#fff0c8',
+      hero: dark ? '#352747' : '#ffe59f',
+    },
     typography: {
-      fontFamily: 'ui-rounded, "Avenir Next", system-ui, sans-serif',
+      fontFamily: '"Avenir Next", system-ui, sans-serif',
       button: { textTransform: 'none', fontWeight: 700 },
     },
     components: {
@@ -20,6 +24,7 @@ export function createShopTheme(mode) {
         styleOverrides: {
           root: {
             minHeight: 44,
+          boxShadow: 'none',
             '&.Mui-focusVisible': { outline: '3px solid var(--mui-palette-primary-main)', outlineOffset: 3 },
           },
         },
