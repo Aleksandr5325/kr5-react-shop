@@ -13,8 +13,8 @@ export function validateOrderForm(formData) {
     errors.email = 'Введите корректный e-mail.'
   }
 
-  if (!/^[0-9+()\s-]+$/.test(phone) || phone.replace(/\D/g, '').length < 6) {
-    errors.phone = 'Укажите телефон с минимум 6 цифрами.'
+  if (!/^\+?[0-9()\s-]+$/.test(phone) || !/^\d{10,15}$/.test(phone.replace(/\D/g, ''))) {
+    errors.phone = 'Введите номер телефона из 10–15 цифр.'
   }
 
   if (comment && comment.length < 10) {

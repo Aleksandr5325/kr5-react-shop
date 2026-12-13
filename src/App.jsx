@@ -1,56 +1,79 @@
-import { useEffect, useState } from 'react'
+import { lazy, Suspense, useMemo } from 'react'
+import { CssBaseline, ThemeProvider } from '@mui/material'
 import { Route, Routes } from 'react-router-dom'
 import './App.css'
 import Header from './components/Header'
-import CartPage from './pages/CartPage'
-import CatalogPage from './pages/CatalogPage'
 import HomePage from './pages/HomePage'
 import NotFoundPage from './pages/NotFoundPage'
-import OrderPage from './pages/OrderPage'
-import ProductPage from './pages/ProductPage'
+import { useStoredState } from './hooks/useStoredState'
+import { createShopTheme } from './theme/muiTheme'
+import { PROMO_CODE, restoreCart, updateQuantity } from './utils/cart'
+import LoadingState from './components/LoadingState'
 
-const ADDED_COUNT_STORAGE_KEY = 'kr5-react-shop-added-count'
+const CatalogPage = lazy(() => import('./pages/CatalogPage'))
+const ProductPage = lazy(() => import('./pages/ProductPage'))
+const CartPage = lazy(() => import('./pages/CartPage'))
+const CheckoutPage = lazy(() => import('./pages/CheckoutPage'))
+const FavoritesPage = lazy(() => import('./pages/FavoritesPage'))
 
 function App() {
-  const [addedCount, setAddedCount] = useState(() => {
-    try {
-      const count = Number(localStorage.getItem(ADDED_COUNT_STORAGE_KEY))
-      return Number.isSafeInteger(count) && count >= 0 ? count : 0
-    } catch {
-      return 0
-    }
-  })
+  const [cart, setCart] = useStoredState('mellshop-cart-v2', [], restoreCart)
+  const [promoCode, setPromoCode] = useStoredState('mellshop-promo', '', (value) => (
+    value === PROMO_CODE ? value : ''
+  ))
+  const [favoriteIds, setFavoriteIds] = useStoredState('mellshop-favorites', [], (value) => (
+    Array.isArray(value) ? [...new Set(value.filter((id) => Number.isSafeInteger(id) && id > 0))] : []
+  ))
+  const [mode, setMode] = useStoredState('mellshop-mode', 'light', (value) => (
+    value === 'dark' ? 'dark' : 'light'
+  ))
+  const theme = useMemo(() => createShopTheme(mode), [mode])
+  const addedCount = cart.reduce((total, item) => total + item.quantity, 0)
 
-  useEffect(() => {
-    try {
-      localStorage.setItem(ADDED_COUNT_STORAGE_KEY, String(addedCount))
-    } catch {
-      // Если хранилище недоступно, счётчик работает в памяти страницы.
-    }
-  }, [addedCount])
-
-  function handleAddToCart(product) {
-    console.log(`Товар добавлен: ${product.title}`)
-    setAddedCount((prevCount) => prevCount + 1)
+  function changeQuantity(id, amount) {
+    setCart((items) => updateQuantity(items, id, amount))
   }
 
+  function addToCart(product) {
+    if (product.isAvailable) changeQuantity(product.id, 1)
+  }
+
+  function toggleFavorite(id) {
+    setFavoriteIds((ids) => ids.includes(id) ? ids.filter((entry) => entry !== id) : [...ids, id])
+  }
+
+  function completeOrder() {
+    setCart([])
+    setPromoCode('')
+  }
+
+  const productActions = { favoriteIds, onToggleFavorite: toggleFavorite, onAddToCart: addToCart }
+
   return (
-    <div className="app">
-      <Header addedCount={addedCount} />
-      <main className="app-main">
-        <Routes>
-          <Route path="/" element={<HomePage />} />
-          <Route
-            path="/catalog"
-            element={<CatalogPage addedCount={addedCount} onAddToCart={handleAddToCart} />}
-          />
-          <Route path="/catalog/:productId" element={<ProductPage />} />
-          <Route path="/order" element={<OrderPage />} />
-          <Route path="/cart" element={<CartPage addedCount={addedCount} />} />
-          <Route path="*" element={<NotFoundPage />} />
-        </Routes>
-      </main>
-    </div>
+    <ThemeProvider theme={theme}>
+      <CssBaseline />
+      <div className="app">
+        <Header addedCount={addedCount} mode={mode}
+          onToggleTheme={() => setMode(mode === 'light' ? 'dark' : 'light')} />
+        <main className="app-main">
+          <Suspense fallback={<LoadingState isLoading />}>
+            <Routes>
+              <Route path="/" element={<HomePage />} />
+              <Route path="/catalog" element={<CatalogPage {...productActions} addedCount={addedCount} />} />
+              <Route path="/category/:categoryId"
+                element={<CatalogPage {...productActions} addedCount={addedCount} />} />
+              <Route path="/catalog/:productId" element={<ProductPage {...productActions} />} />
+              <Route path="/favorites" element={<FavoritesPage {...productActions} />} />
+              <Route path="/order" element={<CheckoutPage {...{ cart, promoCode }} onOrderComplete={completeOrder} />} />
+              <Route path="/cart" element={<CartPage {...{ cart, promoCode }}
+                onChangeQuantity={changeQuantity} onPromoChange={setPromoCode}
+                onRemove={(id) => setCart((items) => items.filter((item) => item.id !== id))} />} />
+              <Route path="*" element={<NotFoundPage />} />
+            </Routes>
+          </Suspense>
+        </main>
+      </div>
+    </ThemeProvider>
   )
 }
 

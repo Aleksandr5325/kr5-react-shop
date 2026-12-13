@@ -1,24 +1,29 @@
 import { createTheme } from '@mui/material/styles'
 
-export const muiTheme = createTheme({
-  palette: {
-    primary: { main: '#6433b7' },
-    background: { default: '#fffaef', paper: '#fff' },
-    text: { primary: '#30251f', secondary: '#62574f' },
-  },
-  shape: { borderRadius: 12 },
-  typography: {
-    fontFamily: 'ui-rounded, "Avenir Next", system-ui, sans-serif',
-    button: { textTransform: 'none', fontWeight: 700 },
-  },
-  components: {
-    MuiButton: {
-      styleOverrides: {
-        root: {
-          minHeight: 44,
-          '&.Mui-focusVisible': { outline: '3px solid #6433b7', outlineOffset: 3 },
+export function createShopTheme(mode) {
+  const dark = mode === 'dark'
+  return createTheme({
+    cssVariables: true,
+    palette: {
+      mode,
+      primary: { main: dark ? '#cdb1ff' : '#6433b7' },
+      background: { default: dark ? '#191524' : '#fffaef', paper: dark ? '#242031' : '#fff' },
+      text: { primary: dark ? '#fbf2ff' : '#30251f', secondary: dark ? '#d5cadb' : '#62574f' },
+    },
+    shape: { borderRadius: 12 },
+    typography: {
+      fontFamily: 'ui-rounded, "Avenir Next", system-ui, sans-serif',
+      button: { textTransform: 'none', fontWeight: 700 },
+    },
+    components: {
+      MuiButton: {
+        styleOverrides: {
+          root: {
+            minHeight: 44,
+            '&.Mui-focusVisible': { outline: '3px solid var(--mui-palette-primary-main)', outlineOffset: 3 },
+          },
         },
       },
     },
-  },
-})
+  })
+}

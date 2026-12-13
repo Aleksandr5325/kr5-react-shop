@@ -1,7 +1,7 @@
 import Alert from '@mui/material/Alert'
 import ProductCard from './ProductCard'
 
-function ProductList({ products, onAddToCart }) {
+function ProductList({ products, ...actions }) {
   if (products.length === 0) {
     return <Alert severity="info" role="status">По выбранным условиям товары не найдены.</Alert>
   }
@@ -12,7 +12,7 @@ function ProductList({ products, onAddToCart }) {
         <ProductCard
           key={product.id}
           product={product}
-          onAddToCart={onAddToCart}
+          {...actions}
         />
       ))}
     </div>

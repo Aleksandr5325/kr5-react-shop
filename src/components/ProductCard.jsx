@@ -1,11 +1,10 @@
 import { Button, Card, CardActions, CardContent, CardMedia, Chip, Typography } from '@mui/material'
 import { Link } from 'react-router-dom'
 
-function formatPrice(price) {
-  return `${price.toLocaleString('ru-RU')} ₽`
-}
+import FavoriteButton from './FavoriteButton'
+import { formatMoney } from '../utils/cart'
 
-function ProductCard({ product, onAddToCart }) {
+function ProductCard({ product, onAddToCart, favoriteIds, onToggleFavorite }) {
   const productPath = `/catalog/${product.id}`
 
   return (
@@ -21,6 +20,9 @@ function ProductCard({ product, onAddToCart }) {
         />
       )}
       {product.badge && <Chip className="product-card__badge" label={product.badge} size="small" color="primary" />}
+      <div className="product-card__favorite">
+        <FavoriteButton {...{ product, favoriteIds, onToggleFavorite }} />
+      </div>
       <CardContent className="product-card__body" sx={{ pb: 1 }}>
         <div className="product-card__heading">
           <Typography component="h3" fontWeight={700}><Link to={productPath}>{product.title}</Link></Typography>
@@ -33,8 +35,8 @@ function ProductCard({ product, onAddToCart }) {
         <p className="product-card__description">{product.description}</p>
         <div className="product-card__footer">
           <p className="product-card__price">
-            {formatPrice(product.price)}
-            {product.oldPrice && <s>{formatPrice(product.oldPrice)}</s>}
+            {formatMoney(Math.round(product.price * 100))}
+            {product.oldPrice && <s>{formatMoney(Math.round(product.oldPrice * 100))}</s>}
           </p>
           <p className="product-card__status">
             {product.isAvailable ? 'В наличии' : 'Нет в наличии'}

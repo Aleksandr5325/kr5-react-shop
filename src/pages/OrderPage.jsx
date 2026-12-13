@@ -1,61 +1,63 @@
 import { useEffect, useState } from 'react'
+import { Link, useLocation, useNavigate } from 'react-router-dom'
 import { Alert, Button, Paper, Typography } from '@mui/material'
+import OrderSummary from '../components/OrderSummary'
+import { formatMoney } from '../utils/cart'
 import FormField from '../components/FormField'
 import { validateOrderForm } from '../utils/formValidation'
 
 const ORDER_DRAFT_STORAGE_KEY = 'kr5-react-shop-order-draft'
 const initialFormData = { name: '', email: '', phone: '', comment: '' }
 
-function OrderPage() {
-  const [formData, setFormData] = useState(initialFormData)
-  const [draftLoaded, setDraftLoaded] = useState(false)
+function readDraft() {
+  try {
+    const saved = JSON.parse(localStorage.getItem(ORDER_DRAFT_STORAGE_KEY))
+    return Object.fromEntries(Object.keys(initialFormData).map((field) => [
+      field, typeof saved?.[field] === 'string' ? saved[field] : '',
+    ]))
+  } catch {
+    return initialFormData
+  }
+}
+
+function OrderPage({ summary, onOrderComplete }) {
+  const navigate = useNavigate()
+  const { state } = useLocation()
+  const [formData, setFormData] = useState(readDraft)
   const [isSubmitted, setIsSubmitted] = useState(false)
   const [formMessage, setFormMessage] = useState('')
-  const [storageError, setStorageError] = useState(false)
+  const [receipt, setReceipt] = useState(state?.receipt ?? null)
   const errors = validateOrderForm(formData)
 
   useEffect(() => {
-    try {
-      const savedDraft = localStorage.getItem(ORDER_DRAFT_STORAGE_KEY)
-      if (savedDraft) {
-        const draft = JSON.parse(savedDraft)
-        const restored = { ...initialFormData }
-        for (const key of Object.keys(restored)) {
-          if (typeof draft?.[key] === 'string') restored[key] = draft[key]
-        }
-        setFormData(restored)
-      }
-    } catch {
-      setFormData(initialFormData)
-    }
-    setDraftLoaded(true)
-  }, [])
-
-  useEffect(() => {
-    // Сначала восстанавливаем черновик, затем разрешаем запись.
-    if (!draftLoaded) return
     try {
       if (Object.values(formData).some(Boolean)) {
         localStorage.setItem(ORDER_DRAFT_STORAGE_KEY, JSON.stringify(formData))
       } else {
         localStorage.removeItem(ORDER_DRAFT_STORAGE_KEY)
       }
-      setStorageError(false)
     } catch {
-      setStorageError(true)
+      // При недоступном хранилище форма работает в памяти страницы.
     }
-  }, [formData, draftLoaded])
+  }, [formData])
 
   function handleFieldChange(event) {
     const { name, value } = event.target
     setFormData((previous) => ({ ...previous, [name]: value }))
     setFormMessage('')
+    setReceipt(null)
   }
 
   function clearDraft() {
+    try {
+      localStorage.removeItem(ORDER_DRAFT_STORAGE_KEY)
+    } catch {
+      // Форма сбрасывается и при недоступном хранилище.
+    }
     setFormData(initialFormData)
     setIsSubmitted(false)
     setFormMessage('')
+    setReceipt(null)
   }
 
   function handleSubmit(event) {
@@ -67,15 +69,40 @@ function OrderPage() {
       return
     }
 
-    console.table(formData)
+    const confirmation = {
+      reference: globalThis.crypto.randomUUID().slice(0, 8).toUpperCase(),
+      total: summary?.total,
+    }
+
     clearDraft()
-    setFormMessage('Заявка подготовлена. Данные выведены в консоль.')
+    if (summary) {
+      onOrderComplete()
+      navigate('/order', { replace: true, state: { receipt: confirmation } })
+    } else {
+      setReceipt(confirmation)
+    }
   }
 
   return (
     <Paper component="section" variant="outlined" className="order-page" aria-labelledby="order-title">
-      <Typography component="h2" id="order-title" fontWeight={700}>Заявка на консультацию</Typography>
+      <Typography component="h2" id="order-title" fontWeight={700}>{summary ? 'Оформление заказа' : 'Заявка на консультацию'}</Typography>
       <p>Черновик сохраняется в этом браузере. Для учебной заявки используй вымышленные контакты.</p>
+      {receipt && (
+        <Alert severity="success" role="status" sx={{ mb: 2 }}>
+          Учебная заявка №{receipt.reference} подготовлена.
+          {receipt.total !== undefined && ` Итого ${formatMoney(receipt.total)}.`}
+        </Alert>
+      )}
+      {summary && (
+        <Paper variant="outlined" sx={{ p: 2, mb: 3 }}>
+          <Typography component="h3" fontWeight={700}>Состав заказа</Typography>
+          <ul>{summary.lines.map(({ id, product, quantity }) => (
+            <li key={id}>{product.title} × {quantity}</li>
+          ))}</ul>
+          <OrderSummary summary={summary} />
+          <Button component={Link} to="/cart">Изменить корзину</Button>
+        </Paper>
+      )}
       <form className="order-form" onSubmit={handleSubmit} noValidate>
         <FormField
           label="Имя"
@@ -116,8 +143,7 @@ function OrderPage() {
           <Button type="submit" variant="contained">Отправить заявку</Button>
           <Button type="button" variant="outlined" onClick={clearDraft}>Очистить черновик</Button>
         </div>
-        {storageError && <Alert severity="warning" sx={{ gridColumn: "1 / -1" }}>Браузер не смог обновить черновик.</Alert>}
-        {formMessage && <Alert severity={isSubmitted ? "error" : "success"} role="status" sx={{ gridColumn: "1 / -1" }}>{formMessage}</Alert>}
+        {formMessage && <Alert severity="error" role="status" sx={{ gridColumn: "1 / -1" }}>{formMessage}</Alert>}
       </form>
     </Paper>
   )
