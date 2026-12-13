@@ -43,6 +43,7 @@
   font-size: 15px;
 }
 
+.order-page h2,
 .catalog-page__header h2 {
   font-size: clamp(24px, 3vw, 32px);
   margin-right: auto;
@@ -67,6 +68,7 @@
   font-weight: 600;
 }
 
+.form-field__control,
 .catalog-controls input,
 .catalog-controls select {
   width: 100%;
@@ -79,6 +81,7 @@
   font: 400 16px/1.5 system-ui, sans-serif;
 }
 
+.order-form button,
 .product-card__button {
   border: 0;
   border-radius: 10px;
@@ -90,6 +93,7 @@
   cursor: pointer;
 }
 
+.order-form button:hover,
 .product-card__button:hover {
   background: #502398;
 }
@@ -211,7 +215,76 @@
   font-size: 13px;
 }
 
+.order-page {
+  margin-top: 40px;
+  padding: clamp(16px, 3vw, 32px);
+  border: 1px solid #eddfca;
+  border-radius: 18px;
+  background: white;
+}
+
+.order-page > p {
+  margin: 6px 0 24px;
+  color: #62574f;
+}
+
+.order-form {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.form-field {
+  display: grid;
+  align-content: start;
+  gap: 6px;
+  font-weight: 600;
+}
+
+.form-field:has(textarea),
+.order-form__actions,
+.order-form > p {
+  grid-column: 1 / -1;
+}
+
+.order-form textarea {
+  resize: vertical;
+}
+
+.form-field__control[aria-invalid] {
+  border-color: #b51c34;
+}
+
+.form-field__error,
+.order-form [role="alert"] {
+  color: #a4152c;
+  font-size: 14px;
+}
+
+.order-form__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.order-form button {
+  padding-inline: 20px;
+}
+
+.order-form button[type="button"] {
+  color: #6433b7;
+  background: #f3edff;
+}
+
+.order-form button[type="button"]:hover {
+  background: #e8dcff;
+}
+
 @media (max-width: 850px) {
+  .order-form {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
   .catalog-controls {
     grid-template-columns: 1fr 1fr;
   }
