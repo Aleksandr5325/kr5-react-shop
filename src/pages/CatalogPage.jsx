@@ -41,13 +41,13 @@ function Catalog({ addedCount, categoryId, ...productActions }) {
         <p role="status">В корзине: <strong>{addedCount}</strong></p>
       </div>
       <Stack component="nav" direction="row" useFlexGap aria-label="Страницы категорий"
-        sx={{ gap: 1, flexWrap: 'wrap', mb: 2 }}>
-        <Button component={Link} to="/catalog" variant={!categoryId ? 'contained' : 'outlined'}
+        className="catalog-categories">
+        <Button component={Link} to="/catalog" variant={!categoryId ? 'contained' : 'text'} disableElevation
           aria-current={!categoryId ? 'page' : undefined}>Все игрушки</Button>
         {Object.entries(categoryNames).map(([id, name]) => (
           <Button key={id} component={Link} to={`/category/${id}`}
             aria-current={id === categoryId ? 'page' : undefined}
-            variant={id === categoryId ? 'contained' : 'outlined'}>{name}</Button>
+            variant={id === categoryId ? 'contained' : 'text'} disableElevation>{name}</Button>
         ))}
       </Stack>
       <CatalogControls

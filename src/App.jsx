@@ -58,7 +58,7 @@ function App() {
         <main className="app-main">
           <Suspense fallback={<LoadingState isLoading />}>
             <Routes>
-              <Route path="/" element={<HomePage />} />
+              <Route path="/" element={<HomePage {...productActions} />} />
               <Route path="/catalog" element={<CatalogPage {...productActions} addedCount={addedCount} />} />
               <Route path="/category/:categoryId"
                 element={<CatalogPage {...productActions} addedCount={addedCount} />} />
