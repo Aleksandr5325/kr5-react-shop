@@ -1,16 +1,64 @@
-# React + Vite
+# MellShop — контрольная работа №5
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+**Тема** — компонентная frontend-разработка на React с подготовкой проекта к подключению backend API.
 
-Currently, two official plugins are available:
+Рожко Александр Викторович, ЭФБО-04-25.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Практическая работа №19
 
-## React Compiler
+MellShop — одностраничное приложение с каталогом мягких игрушек. В основе проекта лежит магазин из КР №4. Для новой версии создан отдельный проект на Vite с шаблоном React и JavaScript. Стартовый пример заменён каталогом из восьми игрушек с фотографиями и адаптивной сеткой.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Локальный запуск
 
-## Expanding the Oxlint configuration
+В папке проекта при установленном Node.js выполни команды
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and Oxlint's TypeScript related rules in your project.
+```bash
+npm install
+npm run dev
+```
+
+Открой адрес, который покажет Vite в терминале. Обычно это [localhost:5173](http://localhost:5173/). Для остановки сервера нажми Ctrl+C.
+
+Команда `npm run lint` проверяет код, а `npm run build` создаёт сборку в папке `dist`.
+
+## Структура проекта
+
+```text
+kr5-react-shop/
+├── public/images/
+├── src/
+│   ├── components/
+│   │   ├── Header.jsx
+│   │   ├── ProductCard.jsx
+│   │   └── ProductList.jsx
+│   ├── data/products.js
+│   ├── App.jsx
+│   ├── App.css
+│   ├── index.css
+│   └── main.jsx
+├── index.html
+├── package.json
+├── package-lock.json
+├── vite.config.js
+└── README.md
+```
+
+## Как устроен каталог
+
+- `main.jsx` подключает React к элементу `#root` в HTML и запускает `App` внутри `StrictMode`.
+- `App.jsx` собирает страницу из шапки и списка. Он импортирует массив `products` из `src/data/products.js` и передаёт его в `ProductList` через props.
+- `Header` выводит название и тему магазина.
+- `ProductList` вызывает `map()` для массива товаров. Для каждой игрушки создаётся компонент `ProductCard` с ключом `key={product.id}`. Уникальный идентификатор позволяет React узнать товар даже при изменении его места в списке. Для пустого массива предусмотрено сообщение «Товары не найдены».
+- `ProductCard` получает один объект `product` через props. Выражения в JSX выводят название, описание, цену, рейтинг и наличие. Для товаров со скидкой в `price` хранится итоговая цена, в `oldPrice` — исходная. Карточка показывает изображение и метку, если они заданы.
+- `index.css` задаёт общие стили, а `App.css` оформляет шапку и карточки. CSS Grid подбирает число колонок по доступной ширине.
+
+В КР №4 карточки создавались вручную через DOM. В этой версии вид карточки описан в JSX, а React обновляет DOM. Источник данных вынесен в отдельный файл, чтобы позднее подключить API.
+
+## Проверка
+
+1. Открой приложение и проверь шапку MellShop и восемь фотографий товаров.
+2. Найди Шелли. В карточке показаны цена 1 690 ₽ и зачёркнутая старая цена 1 990 ₽.
+3. Сузь окно браузера до ширины телефона. Карточки выстроятся в одну колонку.
+4. Открой Console в инструментах разработчика и проверь, что нет ошибок и предупреждений о ключах списка.
+
+Следующий этап — добавить состояние через `useState` для поиска, фильтрации и сортировки каталога.
