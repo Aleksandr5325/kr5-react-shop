@@ -456,3 +456,10 @@
     gap: 4px;
   }
 }
+
+button.button-link {
+  border: 0;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}

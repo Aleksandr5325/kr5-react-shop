@@ -1,9 +1,15 @@
 import { Link, useParams } from 'react-router-dom'
-import { products, categoryNames } from '../data/products'
+import { categoryNames } from '../data/categories'
+import LoadingState from '../components/LoadingState'
+import { useProducts } from './useProducts'
 
 function ProductPage() {
   const { productId } = useParams()
-  const product = products.find((item) => item.id === Number(productId))
+  const { data: product, isLoading, error, reload } = useProducts(productId)
+
+  if (isLoading || error) {
+    return <LoadingState isLoading={isLoading} error={error} reload={reload} />
+  }
 
   if (!product) {
     return (
