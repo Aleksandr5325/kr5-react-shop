@@ -36,7 +36,7 @@ function App() {
 
   return (
     <div className="app">
-      <Header />
+      <Header addedCount={addedCount} />
       <main className="app-main">
         <Routes>
           <Route path="/" element={<HomePage />} />

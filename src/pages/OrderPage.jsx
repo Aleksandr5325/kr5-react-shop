@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import { Alert, Button, Paper, Typography } from '@mui/material'
 import FormField from '../components/FormField'
 import { validateOrderForm } from '../utils/formValidation'
 
@@ -72,8 +73,8 @@ function OrderPage() {
   }
 
   return (
-    <section className="order-page" aria-labelledby="order-title">
-      <h2 id="order-title">Заявка на консультацию</h2>
+    <Paper component="section" variant="outlined" className="order-page" aria-labelledby="order-title">
+      <Typography component="h2" id="order-title" fontWeight={700}>Заявка на консультацию</Typography>
       <p>Черновик сохраняется в этом браузере. Для учебной заявки используй вымышленные контакты.</p>
       <form className="order-form" onSubmit={handleSubmit} noValidate>
         <FormField
@@ -112,13 +113,13 @@ function OrderPage() {
           placeholder="Какая игрушка тебя интересует?"
         />
         <div className="order-form__actions">
-          <button type="submit">Отправить заявку</button>
-          <button type="button" onClick={clearDraft}>Очистить черновик</button>
+          <Button type="submit" variant="contained">Отправить заявку</Button>
+          <Button type="button" variant="outlined" onClick={clearDraft}>Очистить черновик</Button>
         </div>
-        {storageError && <p role="alert">Браузер не смог обновить черновик.</p>}
-        {formMessage && <p role="status">{formMessage}</p>}
+        {storageError && <Alert severity="warning" sx={{ gridColumn: "1 / -1" }}>Браузер не смог обновить черновик.</Alert>}
+        {formMessage && <Alert severity={isSubmitted ? "error" : "success"} role="status" sx={{ gridColumn: "1 / -1" }}>{formMessage}</Alert>}
       </form>
-    </section>
+    </Paper>
   )
 }
 

@@ -1,3 +1,4 @@
+import { Button, Card, CardActions, CardContent, CardMedia, Chip, Typography } from '@mui/material'
 import { Link } from 'react-router-dom'
 
 function formatPrice(price) {
@@ -8,9 +9,10 @@ function ProductCard({ product, onAddToCart }) {
   const productPath = `/catalog/${product.id}`
 
   return (
-    <article className="product-card">
+    <Card component="article" className="product-card" variant="outlined">
       {product.image && (
-        <img
+        <CardMedia
+          component="img"
           className="product-card__image"
           src={product.image}
           alt={product.alt}
@@ -18,10 +20,10 @@ function ProductCard({ product, onAddToCart }) {
           height="480"
         />
       )}
-      {product.badge && <span className="product-card__badge">{product.badge}</span>}
-      <div className="product-card__body">
+      {product.badge && <Chip className="product-card__badge" label={product.badge} size="small" color="primary" />}
+      <CardContent className="product-card__body" sx={{ pb: 1 }}>
         <div className="product-card__heading">
-          <h3><Link to={productPath}>{product.title}</Link></h3>
+          <Typography component="h3" fontWeight={700}><Link to={productPath}>{product.title}</Link></Typography>
           <span className="product-card__rating">
             <span aria-hidden="true">★</span>
             <span className="visually-hidden">Рейтинг </span>
@@ -38,19 +40,19 @@ function ProductCard({ product, onAddToCart }) {
             {product.isAvailable ? 'В наличии' : 'Нет в наличии'}
           </p>
         </div>
-        <div className="product-card__actions">
-          <Link className="product-card__link" to={productPath}>Подробнее</Link>
-          <button
-            className="product-card__button"
-            type="button"
-            disabled={!product.isAvailable}
-            onClick={() => onAddToCart(product)}
-          >
-            {product.isAvailable ? 'Добавить' : 'Недоступно'}
-          </button>
-        </div>
-      </div>
-    </article>
+      </CardContent>
+      <CardActions className="product-card__actions" disableSpacing sx={{ px: 2, pb: 2 }}>
+        <Button variant="outlined" component={Link} to={productPath}>Подробнее</Button>
+        <Button
+          variant="contained"
+          type="button"
+          disabled={!product.isAvailable}
+          onClick={() => onAddToCart(product)}
+        >
+          {product.isAvailable ? 'Добавить' : 'Недоступно'}
+        </Button>
+      </CardActions>
+    </Card>
   )
 }
 

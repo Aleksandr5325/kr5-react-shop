@@ -1,18 +1,19 @@
+import { Button, Paper, Typography } from '@mui/material'
 import { Link } from 'react-router-dom'
 
 function HomePage() {
   return (
-    <section className="page-panel home-page">
+    <Paper component="section" variant="outlined" className="page-panel home-page">
       <div>
-        <h2>Кого возьмёшь домой?</h2>
+        <Typography component="h2" fontWeight={700}>Кого возьмёшь домой?</Typography>
         <p>В MellShop живут плюшевые зверята и герои из игр, мультфильмов и мемов. Загляни в каталог или попроси нас помочь с выбором подарка.</p>
         <div className="home-page__actions">
-          <Link className="button-link" to="/catalog">Перейти в каталог</Link>
-          <Link className="button-link button-link--secondary" to="/order">Оставить заявку</Link>
+          <Button component={Link} variant="contained" to="/catalog">Перейти в каталог</Button>
+          <Button component={Link} variant="outlined" to="/order">Оставить заявку</Button>
         </div>
       </div>
       <img src="/images/fox.webp" alt="Рыжий плюшевый лисёнок" width="480" height="480" />
-    </section>
+    </Paper>
   )
 }
 

@@ -1,8 +1,9 @@
+import Alert from '@mui/material/Alert'
 import ProductCard from './ProductCard'
 
 function ProductList({ products, onAddToCart }) {
   if (products.length === 0) {
-    return <p className="products-empty">По выбранным условиям товары не найдены.</p>
+    return <Alert severity="info" role="status">По выбранным условиям товары не найдены.</Alert>
   }
 
   return (
