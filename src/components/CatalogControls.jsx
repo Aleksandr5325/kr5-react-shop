@@ -1,3 +1,5 @@
+import { categoryNames } from '../data/products'
+
 function CatalogControls({
   searchQuery,
   selectedCategory,
@@ -26,10 +28,9 @@ function CatalogControls({
           onChange={(event) => onCategoryChange(event.target.value)}
         >
           <option value="all">Все категории</option>
-          <option value="animals">Животные</option>
-          <option value="memes">Мемы</option>
-          <option value="games">Игровые персонажи</option>
-          <option value="cartoons">Мультфильмы</option>
+          {Object.entries(categoryNames).map(([value, name]) => (
+            <option key={value} value={value}>{name}</option>
+          ))}
         </select>
       </div>
       <div className="catalog-controls__group">
