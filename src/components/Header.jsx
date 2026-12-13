@@ -1,15 +1,18 @@
-import { AppBar, Badge, Button, Toolbar, Typography } from '@mui/material'
+import { AppBar, Badge, Button, IconButton, Toolbar, Typography } from '@mui/material'
 import ShoppingCartOutlined from '@mui/icons-material/ShoppingCartOutlined'
+import DarkModeOutlined from '@mui/icons-material/DarkModeOutlined'
+import LightModeOutlined from '@mui/icons-material/LightModeOutlined'
 import { NavLink } from 'react-router-dom'
 
 const navItems = [
   ['/', 'Главная'],
   ['/catalog', 'Каталог'],
+  ['/favorites', 'Избранное'],
   ['/order', 'Заявка'],
   ['/cart', 'Корзина'],
 ]
 
-function Header({ addedCount }) {
+function Header({ addedCount, mode, onToggleTheme }) {
   return (
     <header>
       <div className="site-header">
@@ -37,6 +40,10 @@ function Header({ addedCount }) {
               {label}
             </Button>
           ))}
+          <IconButton color="primary" onClick={onToggleTheme} sx={{ ml: 'auto', minHeight: 44, minWidth: 44 }}
+            aria-label={mode === 'light' ? 'Включить тёмную тему' : 'Включить светлую тему'}>
+            {mode === 'light' ? <DarkModeOutlined /> : <LightModeOutlined />}
+          </IconButton>
         </Toolbar>
       </AppBar>
     </header>

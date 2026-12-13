@@ -1,4 +1,4 @@
-const PRODUCTS_URL = '/products.json'
+const PRODUCTS_URL = `${import.meta.env.BASE_URL}products.json`
 
 async function requestJson(url, options = {}) {
   const response = await fetch(url, options)
@@ -10,10 +10,20 @@ async function requestJson(url, options = {}) {
 
 export async function getProducts(options = {}) {
   const products = await requestJson(PRODUCTS_URL, options)
-  if (!Array.isArray(products)) {
+  if (!Array.isArray(products) || !products.every((product) =>
+    Number.isSafeInteger(product?.id) && product.id > 0
+    && typeof product.title === 'string' && Number.isFinite(product.price) && product.price >= 0
+    && Number.isFinite(product.rating) && typeof product.isAvailable === 'boolean'
+    && typeof product.category === 'string'
+  )) {
     throw new Error('Ожидался список товаров.')
   }
-  return products
+  return products.map((product) => ({
+    ...product,
+    image: product.image?.startsWith('/') && !product.image.startsWith('//')
+      ? `${import.meta.env.BASE_URL}${product.image.slice(1)}`
+      : product.image,
+  }))
 }
 
 export async function getProductById(productId, options = {}) {

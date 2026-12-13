@@ -12,7 +12,7 @@ function HomePage() {
           <Button component={Link} variant="outlined" to="/order">Оставить заявку</Button>
         </div>
       </div>
-      <img src="/images/fox.webp" alt="Рыжий плюшевый лисёнок" width="480" height="480" />
+      <img src={`${import.meta.env.BASE_URL}images/fox.webp`} alt="Рыжий плюшевый лисёнок" width="480" height="480" />
     </Paper>
   )
 }

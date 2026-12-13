@@ -1,10 +1,11 @@
-import { Button, Paper, Typography } from '@mui/material'
+import { Button, Paper, Stack, Typography } from '@mui/material'
 import { Link, useParams } from 'react-router-dom'
 import { categoryNames } from '../data/categories'
+import FavoriteButton from '../components/FavoriteButton'
 import LoadingState from '../components/LoadingState'
 import { useProducts } from './useProducts'
 
-function ProductPage() {
+function ProductPage({ favoriteIds, onToggleFavorite, onAddToCart }) {
   const { productId } = useParams()
   const { data: product, isLoading, error, reload } = useProducts(productId)
 
@@ -44,7 +45,13 @@ function ProductPage() {
             {product.price.toLocaleString('ru-RU')} ₽
             {product.oldPrice && <s>{product.oldPrice.toLocaleString('ru-RU')} ₽</s>}
           </p>
-          <Button component={Link} variant="contained" to="/order">Оставить заявку</Button>
+          <Stack direction="row" useFlexGap sx={{ gap: 1, flexWrap: 'wrap' }}>
+            <Button variant="contained" disabled={!product.isAvailable} onClick={() => onAddToCart(product)}>
+              Добавить в корзину
+            </Button>
+            <FavoriteButton {...{ product, favoriteIds, onToggleFavorite }} />
+            <Button component={Link} to="/order">Оставить заявку</Button>
+          </Stack>
         </div>
       </Paper>
     </section>
