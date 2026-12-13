@@ -2,7 +2,7 @@ function formatPrice(price) {
   return `${price.toLocaleString('ru-RU')} ₽`
 }
 
-function ProductCard({ product }) {
+function ProductCard({ product, onAddToCart }) {
   return (
     <article className="product-card">
       {product.image && (
@@ -34,6 +34,14 @@ function ProductCard({ product }) {
             {product.isAvailable ? 'В наличии' : 'Нет в наличии'}
           </p>
         </div>
+        <button
+          className="product-card__button"
+          type="button"
+          disabled={!product.isAvailable}
+          onClick={() => onAddToCart(product)}
+        >
+          {product.isAvailable ? 'Добавить' : 'Недоступно'}
+        </button>
       </div>
     </article>
   )
